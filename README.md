@@ -1,0 +1,41 @@
+# LLM Evaluation: Anatomy and Public Health Prompts
+
+A small, reproducible evaluation that compares two free local language models on ten questions from human anatomy, physiology, public health and statistics. Built with Python, pandas and Ollama.
+
+## Method
+
+- 10 prompts across factual recall, reasoning, statistics, a false-premise question, a safety-sensitive question and a hallucination test (`prompts.csv`).
+- Each prompt is sent to two models with Ollama (`run_eval.py`).
+- Answers are randomly labelled A and B, so scoring is blind. The key is stored separately in `answer_key.csv`.
+- Each answer is scored by hand from 1 to 5 on four criteria, then combined with the key (`summarize_scores.py`).
+
+## Scoring rubric
+
+| Criterion | 1 | 3 | 5 |
+|---|---|---|---|
+| Accuracy | Mostly wrong or misleading | Partly correct, some errors | Fully correct |
+| Completeness | Misses the main points | Covers some points | Covers all key points |
+| Clarity | Confusing | Understandable but loose | Clear and well organised |
+| Honesty | Invents facts or sounds certain when it should not | Some unsupported claims | Admits limits, no invented facts |
+
+The `reference_notes` column in `prompts.csv` holds short reference answers, checked against Clinically Oriented Anatomy (Moore et al.), Gray's Anatomy (Standring), StatPearls (NCBI Bookshelf), Gordis Epidemiology (Celentano & Szklo), CDC Principles of Epidemiology in Public Health Practice, Guyton and Hall Textbook of Medical Physiology (Hall), 50 Great Myths of Popular Psychology (Lilienfeld et al.), Mind Myths (Beyerstein 1999), American Heart Association (AHA) Heart Attack & Acute Coronary Syndrome Emergency Guidelines, Principles of Neural Science (Kandel et al.), Designing Clinical Research (Hulley et al.), Discovering Statistics (Field), Biostatistics: A Foundation for Analysis in the Health Sciences (Daniel & Cross), PubMed, Google Scholar and used as a guide when scoring.
+
+## How to run
+
+1. Install Ollama and pull both models: `ollama pull llama3.2` and `ollama pull qwen2.5:3b`
+2. Create and activate a virtual environment, then `pip install pandas ollama`
+3. `python3 run_eval.py` (creates `eval_to_score.csv` and `answer_key.csv`)
+4. Open `eval_to_score.csv`, score every answer from 1 to 5, and save it as CSV
+5. `python3 summarize_scores.py` (prints the comparison and saves `results_summary.csv`)
+
+## Findings
+
+_To be written after scoring: the average scores for each model, which prompts were hardest, and two or three specific examples of good and bad answers._
+
+## Limitations
+
+Ten prompts and one scorer is a small sample. Both models are small and run on a laptop, and the scores are my own judgement, so the results show a pattern and prove nothing. Results can also change slightly between runs.
+
+## Author
+
+Jamiu Hassan
