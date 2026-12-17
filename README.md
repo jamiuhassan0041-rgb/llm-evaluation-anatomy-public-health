@@ -30,7 +30,6 @@ The `reference_notes` column in `prompts.csv` holds short reference answers, che
 
 ## Findings
 
-## Findings
 
 Across 10 prompts, Llama 3.2 scored higher overall (17.0 out of 20) than Qwen 2.5 3B (15.4) and won 6 of 10 prompts. The result depended on the type of question.
 
